@@ -82,6 +82,7 @@ export function launchRisingShot(ball, shooter, dirX, dirY, charge) {
   ball.passTargetId = null;
   ball.passGlowTimer = 0;
   ball.shotType = 'shot';
+  ball.trail.length = 0;
 }
 
 export function updateBall(ball, players, dt, events) {

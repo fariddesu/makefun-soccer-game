@@ -323,6 +323,7 @@ export function stageMatchShot(match, shotName) {
 
     match.controlledId = hFwd.id;
     match.ball.ownerId = hFwd.id;
+    match.ball.trail.length = 0;
     // Fire a genuine rising shot from #9 VERA toward the upper-right corner!
     executeShot(hFwd, match.ball, PITCH.right - hFwd.x, (GOAL.top + 28) - hFwd.y, 0.84, match.stats, match.events);
     aGk.diveTimer = 0.28;

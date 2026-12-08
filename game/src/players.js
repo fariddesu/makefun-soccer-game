@@ -59,10 +59,10 @@ export function resetFormation(players, kickoffTeam = 'home') {
     p.stamina = Math.min(PHYSICS.staminaMax, p.stamina + 35);
     if (p.role === 'FWD') {
       if (p.team === kickoffTeam) {
-        p.x = PITCH.centerX + (p.team === 'home' ? -24 : 24);
+        p.x = PITCH.centerX + (p.team === 'home' ? -36 : 36);
         p.y = PITCH.centerY;
       } else {
-        p.x = PITCH.centerX + (p.team === 'home' ? -92 : 92);
+        p.x = PITCH.centerX + (p.team === 'home' ? -96 : 96);
         p.y = PITCH.centerY;
       }
     }

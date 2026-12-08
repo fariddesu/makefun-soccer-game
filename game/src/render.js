@@ -248,27 +248,27 @@ function drawDiegeticTurfIndicators(ctx, match) {
   // Soft diegetic golden rim-light ring beneath the active Solaris player (never a dashed debug box)
   const pulse = 0.85 + Math.sin(match.matchTime * 6) * 0.15;
   ctx.save();
-  const glow = ctx.createRadialGradient(active.x, active.y + 4, 8, active.x, active.y + 4, 28);
-  glow.addColorStop(0, 'rgba(246, 196, 83, 0.34)');
-  glow.addColorStop(0.7, 'rgba(246, 196, 83, 0.12)');
+  const glow = ctx.createRadialGradient(active.x, active.y + 6, 12, active.x, active.y + 6, 38);
+  glow.addColorStop(0, 'rgba(246, 196, 83, 0.38)');
+  glow.addColorStop(0.7, 'rgba(246, 196, 83, 0.14)');
   glow.addColorStop(1, 'rgba(246, 196, 83, 0)');
   ctx.fillStyle = glow;
   ctx.beginPath();
-  ctx.arc(active.x, active.y + 4, 28, 0, Math.PI * 2);
+  ctx.arc(active.x, active.y + 6, 38, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = `rgba(246, 196, 83, ${0.88 * pulse})`;
-  ctx.lineWidth = 2.6;
+  ctx.strokeStyle = `rgba(246, 196, 83, ${0.94 * pulse})`;
+  ctx.lineWidth = 3.2;
   ctx.beginPath();
-  ctx.ellipse(active.x, active.y + 5, 20, 14, 0, 0, Math.PI * 2);
+  ctx.ellipse(active.x, active.y + 8, 27, 19, 0, 0, Math.PI * 2);
   ctx.stroke();
 
   // Subtle directional glint chevron pointing in aim/facing direction
-  const fx = active.x + Math.cos(active.facing) * 25;
-  const fy = active.y + 4 + Math.sin(active.facing) * 18;
+  const fx = active.x + Math.cos(active.facing) * 33;
+  const fy = active.y + 7 + Math.sin(active.facing) * 24;
   ctx.fillStyle = '#fde68a';
   ctx.beginPath();
-  ctx.arc(fx, fy, 3.2, 0, Math.PI * 2);
+  ctx.arc(fx, fy, 4, 0, Math.PI * 2);
   ctx.fill();
 
   // Diegetic curved shot-charge arc around active player when charging a rising shot
@@ -276,10 +276,10 @@ function drawDiegeticTurfIndicators(ctx, match) {
     const startA = active.facing - 0.95;
     const endA = startA + 1.9 * match.shootChargePreview;
     ctx.strokeStyle = match.shootChargePreview > 0.72 ? '#fb7185' : '#fbbf24';
-    ctx.lineWidth = 4.5;
+    ctx.lineWidth = 5.5;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.arc(active.x, active.y + 3, 27, startA, endA);
+    ctx.arc(active.x, active.y + 4, 36, startA, endA);
     ctx.stroke();
   }
 
@@ -288,10 +288,10 @@ function drawDiegeticTurfIndicators(ctx, match) {
   if (receiverId) {
     const mate = match.players.find((p) => p.id === receiverId);
     if (mate && mate.id !== active.id) {
-      ctx.strokeStyle = 'rgba(254, 240, 138, 0.72)';
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = 'rgba(254, 240, 138, 0.78)';
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
-      ctx.ellipse(mate.x, mate.y + 5, 19, 13, 0, 0, Math.PI * 2);
+      ctx.ellipse(mate.x, mate.y + 8, 25, 17, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
   }
@@ -312,154 +312,221 @@ function drawPlayer(ctx, p, match) {
   ctx.save();
   ctx.translate(p.x, p.y - celebrateHop);
 
-  // Ground contact shadow
-  ctx.fillStyle = 'rgba(5, 22, 12, 0.42)';
+  // Stronger, larger ground contact shadow for crisp figure-ground contrast at thumbnail size
+  ctx.fillStyle = 'rgba(4, 18, 10, 0.56)';
   ctx.beginPath();
-  ctx.ellipse(0, 10 + celebrateHop, 14, 7.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 14 + celebrateHop, 20, 10.5, 0, 0, Math.PI * 2);
   ctx.fill();
 
   // Dive tilt for goalkeeper saves
   if (p.diveTimer > 0) {
-    ctx.rotate(p.diveDirY * (p.team === 'home' ? 0.55 : -0.55));
+    ctx.rotate(p.diveDirY * (p.team === 'home' ? 0.58 : -0.58));
   }
 
+  // Scaled ~1.42x player sprite geometry so both teams read boldly at thumbnail size
   // Animated legs & boots
-  ctx.fillStyle = '#111827';
+  ctx.fillStyle = '#0f172a';
   ctx.beginPath();
-  ctx.ellipse(-5, 8 + stride * 0.5, 3.6, 2.4, 0, 0, Math.PI * 2);
-  ctx.ellipse(5, 8 - stride * 0.5, 3.6, 2.4, 0, 0, Math.PI * 2);
+  ctx.ellipse(-7, 11.5 + stride * 0.65, 5, 3.3, 0, 0, Math.PI * 2);
+  ctx.ellipse(7, 11.5 - stride * 0.65, 5, 3.3, 0, 0, Math.PI * 2);
   ctx.fill();
 
   // Shorts
   ctx.fillStyle = isGK ? team.gkTrim : team.shorts;
   ctx.beginPath();
-  ctx.ellipse(0, 4.5, 10.5, 6.2, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 6.5, 14.8, 8.6, 0, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = 'rgba(8, 13, 24, 0.75)';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
 
-  // Jersey torso
+  // Jersey torso (~42% larger)
   const jerseyColor = isGK ? team.gkJersey : team.primary;
   ctx.fillStyle = jerseyColor;
   ctx.beginPath();
-  ctx.ellipse(0, -1, 13.5, 10.2, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, -1.5, 19.2, 14.4, 0, 0, Math.PI * 2);
   ctx.fill();
 
   // Kit accents so teams read unmistakably even at tiny thumbnail size
   if (!isGK) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, -1.5, 18.6, 13.8, 0, 0, Math.PI * 2);
+    ctx.clip();
     if (p.team === 'home') {
-      // Solaris gold diagonal sash
+      // Solaris bold gold diagonal sash
       ctx.strokeStyle = team.secondary;
-      ctx.lineWidth = 3.2;
+      ctx.lineWidth = 4.6;
       ctx.beginPath();
-      ctx.moveTo(-8, -7);
-      ctx.lineTo(8, 5);
+      ctx.moveTo(-12, -10);
+      ctx.lineTo(12, 8);
       ctx.stroke();
     } else {
       // Cobalt crisp vertical white stripes
       ctx.fillStyle = team.secondary;
-      ctx.fillRect(-6, -9, 3.2, 16);
-      ctx.fillRect(2.8, -9, 3.2, 16);
+      ctx.fillRect(-9.2, -14, 4.6, 26);
+      ctx.fillRect(4.2, -14, 4.6, 26);
     }
+    ctx.restore();
   } else {
     // Goalkeeper padded gloves visible on sides
     ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#0b1220';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.arc(-13, 0, 4, 0, Math.PI * 2);
-    ctx.arc(13, 0, 4, 0, Math.PI * 2);
+    ctx.arc(-18.5, 0, 5.4, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(18.5, 0, 5.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
   }
 
-  // Crisp jersey outline
-  ctx.strokeStyle = p.id === match.controlledId ? '#fde68a' : 'rgba(10, 15, 26, 0.78)';
-  ctx.lineWidth = p.id === match.controlledId ? 2.2 : 1.5;
+  // Bold high-contrast dark jersey outline (golden rim for active player)
+  ctx.strokeStyle = p.id === match.controlledId ? '#fde68a' : '#080e1a';
+  ctx.lineWidth = p.id === match.controlledId ? 3.2 : 2.5;
   ctx.beginPath();
-  ctx.ellipse(0, -1, 13.5, 10.2, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, -1.5, 19.2, 14.4, 0, 0, Math.PI * 2);
   ctx.stroke();
 
   // Head & hair shifted slightly toward facing angle
-  const hx = Math.cos(p.facing) * 3.5;
-  const hy = -6 + Math.sin(p.facing) * 2.2;
+  const hx = Math.cos(p.facing) * 4.5;
+  const hy = -9.5 + Math.sin(p.facing) * 2.6;
   ctx.fillStyle = p.skin;
+  ctx.strokeStyle = '#0b1220';
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.arc(hx, hy, 6.4, 0, Math.PI * 2);
+  ctx.arc(hx, hy, 8.6, 0, Math.PI * 2);
   ctx.fill();
+  ctx.stroke();
 
   ctx.fillStyle = p.hair;
   ctx.beginPath();
-  ctx.arc(hx - Math.cos(p.facing) * 1.4, hy - 1.4, 5.4, Math.PI * 0.95, Math.PI * 2.05);
+  ctx.arc(hx - Math.cos(p.facing) * 1.6, hy - 1.8, 7.2, Math.PI * 0.92, Math.PI * 2.08);
   ctx.fill();
 
-  // Crisp jersey number on back/chest
-  ctx.fillStyle = p.team === 'away' && !isGK ? '#0f172a' : '#ffffff';
-  ctx.font = '800 9px system-ui, sans-serif';
+  // Larger high-contrast jersey number with crisp halo/stroke for readability
+  ctx.font = '900 12.5px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(String(p.number), 0, 3.2);
+  ctx.lineWidth = 3.2;
+  ctx.strokeStyle = p.team === 'away' && !isGK ? 'rgba(255, 255, 255, 0.92)' : 'rgba(8, 13, 24, 0.92)';
+  ctx.strokeText(String(p.number), 0, 4.5);
+  ctx.fillStyle = p.team === 'away' && !isGK ? '#0b1220' : '#ffffff';
+  ctx.fillText(String(p.number), 0, 4.5);
 
   // Compact diegetic stamina bar under active player or fatigued players
   if (p.id === match.controlledId || p.stamina < 68) {
-    const bw = 24;
-    const bh = 3.5;
+    const bw = 30;
+    const bh = 4.2;
     const ratio = p.stamina / PHYSICS.staminaMax;
-    ctx.fillStyle = 'rgba(7, 12, 22, 0.75)';
-    ctx.fillRect(-bw / 2, 16 + celebrateHop, bw, bh);
+    ctx.fillStyle = 'rgba(7, 12, 22, 0.84)';
+    ctx.fillRect(-bw / 2, 21 + celebrateHop, bw, bh);
     ctx.fillStyle = ratio > 0.45 ? '#34d399' : ratio > 0.22 ? '#fbbf24' : '#f43f5e';
-    ctx.fillRect(-bw / 2, 16 + celebrateHop, bw * ratio, bh);
+    ctx.fillRect(-bw / 2, 21 + celebrateHop, bw * ratio, bh);
   }
 
   // Active player subtle floating name badge (never cluttered)
   if (p.id === match.controlledId && match.phase !== PHASE.FULLTIME) {
-    ctx.fillStyle = 'rgba(11, 18, 32, 0.82)';
-    drawRoundedRect(ctx, -22, -29, 44, 14, 7);
+    ctx.fillStyle = 'rgba(11, 18, 32, 0.88)';
+    drawRoundedRect(ctx, -26, -37, 52, 16, 8);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(246, 196, 83, 0.72)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
     ctx.fillStyle = '#fde68a';
-    ctx.font = '800 9.5px system-ui, sans-serif';
-    ctx.fillText(p.name, 0, -21.8);
+    ctx.font = '800 11px system-ui, sans-serif';
+    ctx.fillText(p.name, 0, -28.8);
   }
 
   ctx.restore();
 }
 
 function drawBall(ctx, ball) {
-  // 1. Kinetic trail for fast passes and rising shots
+  // 1. Thick, high-contrast kinetic ribbon for passes and rising shots
   if (ball.trail.length > 1) {
     for (let i = 1; i < ball.trail.length; i += 1) {
       const prev = ball.trail[i - 1];
       const cur = ball.trail[i];
-      const pyPrev = prev.y - prev.z * 0.95;
-      const pyCur = cur.y - cur.z * 0.95;
-      ctx.strokeStyle = cur.type === 'shot'
-        ? `rgba(254, 215, 102, ${cur.alpha * 0.62})`
-        : `rgba(241, 245, 249, ${cur.alpha * 0.42})`;
-      ctx.lineWidth = (cur.type === 'shot' ? 9 : 6) * cur.alpha;
+      const pyPrev = prev.y - Math.max(0, prev.z) * 0.95;
+      const pyCur = cur.y - Math.max(0, cur.z) * 0.95;
       ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(prev.x, pyPrev);
-      ctx.lineTo(cur.x, pyCur);
-      ctx.stroke();
+      if (cur.type === 'shot') {
+        // Outer golden-amber aura for strong contrast against emerald turf at thumbnail size
+        ctx.strokeStyle = `rgba(245, 158, 11, ${cur.alpha * 0.62})`;
+        ctx.lineWidth = 17 * cur.alpha;
+        ctx.beginPath();
+        ctx.moveTo(prev.x, pyPrev);
+        ctx.lineTo(cur.x, pyCur);
+        ctx.stroke();
+
+        // Crisp sunlit core ribbon
+        ctx.strokeStyle = `rgba(254, 249, 195, ${cur.alpha * 0.95})`;
+        ctx.lineWidth = 8.5 * cur.alpha;
+        ctx.beginPath();
+        ctx.moveTo(prev.x, pyPrev);
+        ctx.lineTo(cur.x, pyCur);
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = `rgba(241, 245, 249, ${cur.alpha * 0.55})`;
+        ctx.lineWidth = 8.5 * cur.alpha;
+        ctx.beginPath();
+        ctx.moveTo(prev.x, pyPrev);
+        ctx.lineTo(cur.x, pyCur);
+        ctx.stroke();
+      }
     }
   }
 
   // 2. Ground contact shadow — clearly separates below the ball as height z rises!
   const zHeight = Math.max(0, ball.z);
-  const shadowScale = Math.max(0.54, 1 - zHeight * 0.009);
-  const shadowAlpha = Math.max(0.22, 0.52 - zHeight * 0.005);
+  const shadowScale = Math.max(0.56, 1 - zHeight * 0.008);
+  const shadowAlpha = Math.max(0.28, 0.62 - zHeight * 0.005);
   ctx.fillStyle = `rgba(4, 18, 10, ${shadowAlpha})`;
   ctx.beginPath();
-  ctx.ellipse(ball.x + zHeight * 0.28, ball.y + 6 + zHeight * 0.22, 10 * shadowScale, 5.5 * shadowScale, 0, 0, Math.PI * 2);
+  ctx.ellipse(ball.x + zHeight * 0.28, ball.y + 8 + zHeight * 0.22, 13.8 * shadowScale, 7.6 * shadowScale, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // 3. Elevated 2.5D soccer ball
+  // 3. Elevated 2.5D soccer ball (~35% larger for unmistakable readability at thumbnail size)
   const liftY = ball.y - zHeight * 0.95;
-  const radius = Math.max(3, PHYSICS.ballRadius * (1 + zHeight * 0.015));
+  const radius = Math.max(4, PHYSICS.ballRadius * 1.35 * (1 + zHeight * 0.014));
+  const inNet = ball.x < PITCH.left || ball.x > PITCH.right;
 
   ctx.save();
   ctx.translate(ball.x, liftY);
 
+  // Bright contrast halo behind the ball — extra vivid when nestled in a goal net or on kickoff spot
+  const haloR = radius + (inNet ? 8 : 5.5);
+  const haloGrad = ctx.createRadialGradient(0, 0, radius * 0.8, 0, 0, haloR);
+  if (inNet) {
+    haloGrad.addColorStop(0, 'rgba(254, 240, 138, 0.92)');
+    haloGrad.addColorStop(0.55, 'rgba(250, 204, 21, 0.48)');
+    haloGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+  } else {
+    haloGrad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+    haloGrad.addColorStop(0.6, 'rgba(254, 243, 199, 0.22)');
+    haloGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  }
+  ctx.fillStyle = haloGrad;
+  ctx.beginPath();
+  ctx.arc(0, 0, haloR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Crisp bright outer rim around net ball so it pops against the mesh
+  if (inNet) {
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius + 3.2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
   // White leather sphere with subtle shading
   const ballGrad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.35, 1, 0, 0, radius);
   ballGrad.addColorStop(0, '#ffffff');
-  ballGrad.addColorStop(0.72, '#e2e8f0');
-  ballGrad.addColorStop(1, '#94a3b8');
+  ballGrad.addColorStop(0.74, '#f1f5f9');
+  ballGrad.addColorStop(1, '#cbd5e1');
   ctx.fillStyle = ballGrad;
   ctx.beginPath();
   ctx.arc(0, 0, radius, 0, Math.PI * 2);
@@ -471,8 +538,8 @@ function drawBall(ctx, ball) {
   ctx.arc(0, 0, radius - 0.5, 0, Math.PI * 2);
   ctx.clip();
   ctx.rotate(ball.rotation);
-  ctx.fillStyle = '#18212f';
-  const rInner = radius * 0.36;
+  ctx.fillStyle = '#0f172a';
+  const rInner = radius * 0.38;
   ctx.beginPath();
   for (let i = 0; i < 5; i += 1) {
     const a = (i * Math.PI * 2) / 5;
@@ -486,24 +553,24 @@ function drawBall(ctx, ball) {
   for (let i = 0; i < 5; i += 1) {
     const a = (i * Math.PI * 2) / 5 + 0.32;
     ctx.beginPath();
-    ctx.arc(Math.cos(a) * radius * 0.92, Math.sin(a) * radius * 0.92, radius * 0.34, 0, Math.PI * 2);
+    ctx.arc(Math.cos(a) * radius * 0.92, Math.sin(a) * radius * 0.92, radius * 0.35, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
 
-  // High-contrast crisp rim outline
-  ctx.strokeStyle = '#0b1220';
-  ctx.lineWidth = 1.8;
+  // High-contrast crisp dark rim outline
+  ctx.strokeStyle = '#050a14';
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.arc(0, 0, radius, 0, Math.PI * 2);
   ctx.stroke();
 
   // Warm golden glint when rising on a shot
-  if (ball.z > 8 && ball.shotType === 'shot') {
-    ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)';
-    ctx.lineWidth = 1.6;
+  if (zHeight > 8 && ball.shotType === 'shot') {
+    ctx.strokeStyle = 'rgba(254, 240, 138, 0.95)';
+    ctx.lineWidth = 2.4;
     ctx.beginPath();
-    ctx.arc(0, 0, radius + 2.2, -2.4, -0.7);
+    ctx.arc(0, 0, radius + 3.2, -2.5, -0.5);
     ctx.stroke();
   }
 
