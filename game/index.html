@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solstice Derby — 5v5 Stadium Soccer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="stadium-shell">
+    <canvas id="pitch-canvas" width="1280" height="720" aria-label="Solstice Derby soccer pitch"></canvas>
+    <div id="controls-modal" class="controls-modal hidden" role="dialog" aria-label="How to Play">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>SOLSTICE DERBY · HOW TO PLAY</h2>
+          <button id="close-help-btn" type="button" class="pill-btn">Close (H)</button>
+        </div>
+        <p class="modal-lead">Lead <strong>SOLARIS</strong> (Crimson &amp; Gold) against <strong>COBALT</strong> (Royal Blue &amp; White) in a 2-minute 5v5 golden-hour derby. Shape passing triangles, manage stamina, and bury rising shots past the keeper.</p>
+        <div class="controls-grid">
+          <div><kbd>W A S D</kbd> / <kbd>Arrows</kbd><span>Move active player</span></div>
+          <div><kbd>Mouse</kbd><span>Aim passes &amp; rising shots</span></div>
+          <div><kbd>Space</kbd> / <kbd>Left Click</kbd><span>Hold to charge rising shot · Tap off-ball to tackle</span></div>
+          <div><kbd>E</kbd> / <kbd>Right Click</kbd><span>Crisp pass to aimed teammate · Hold for through-ball</span></div>
+          <div><kbd>Shift</kbd><span>Sprint / Press (drains stamina)</span></div>
+          <div><kbd>Q</kbd> / <kbd>Tab</kbd><span>Switch to nearest defender · <kbd>C</kbd> Call teammate press</span></div>
+          <div><kbd>M</kbd><span>Toggle stadium audio · <kbd>R</kbd> Restart match</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

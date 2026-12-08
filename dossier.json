@@ -1,0 +1,80 @@
+{
+  "name": "Solstice Derby",
+  "slug": "makefun-soccer-game",
+  "bounty": "best-soccer-game-20261207-1600",
+  "genre": "5v5 Golden-Hour Stadium Soccer",
+  "offline_static": true,
+  "how_to_play": "Lead Solaris (Crimson & Gold) against Cobalt (Royal Blue & White) in a 2-minute 5v5 golden-hour stadium derby. Move and shape passing triangles across the mowed pitch, manage each player's stamina when sprinting or pressing, release charged rising shots that lift off the grass past the diving goalkeeper, and outscore Cobalt before the 02:00 match clock hits full time.",
+  "teams": [
+    {
+      "side": "home",
+      "controlled_by": "Player",
+      "name": "SOLARIS",
+      "code": "SOL",
+      "attacks": "Right goal",
+      "kit": "Crimson red shirts with gold diagonal sash, white shorts, red socks; goalkeeper in amber-gold with white gloves.",
+      "roster": [
+        { "number": 1, "name": "KOVA", "role": "GK" },
+        { "number": 4, "name": "BRAM", "role": "DEF" },
+        { "number": 7, "name": "SORA", "role": "LWG" },
+        { "number": 10, "name": "TAVI", "role": "RWG" },
+        { "number": 9, "name": "VERA", "role": "FWD" }
+      ]
+    },
+    {
+      "side": "away",
+      "controlled_by": "AI",
+      "name": "COBALT",
+      "code": "COB",
+      "attacks": "Left goal",
+      "kit": "Royal cobalt and ice-white vertical striped shirts, deep navy shorts, blue socks; goalkeeper in mint-teal with white gloves.",
+      "roster": [
+        { "number": 1, "name": "NILS", "role": "GK" },
+        { "number": 5, "name": "ORLO", "role": "DEF" },
+        { "number": 8, "name": "KAI", "role": "LWG" },
+        { "number": 11, "name": "MIRA", "role": "RWG" },
+        { "number": 14, "name": "DANE", "role": "FWD" }
+      ]
+    }
+  ],
+  "controls": {
+    "move": "WASD or Arrow Keys to move the active Solaris player.",
+    "aim": "Mouse cursor aims passes and rising shots (falls back to movement direction).",
+    "shoot_or_tackle": "Hold and release Space or Left Click with the ball to charge a rising lofted shot; tap off-ball to lunge-tackle.",
+    "pass_or_switch": "Press E or Right Click with the ball for a crisp directional pass (hold briefly for a through-ball); off-ball switches to the nearest defender.",
+    "sprint_and_press": "Hold Shift to sprint or press (drains stamina, recovers when jogging or holding shape); hold C to call an AI teammate to press.",
+    "utilities": "Q or Tab switches active player, H toggles How to Play modal, M toggles procedural Web Audio stadium SFX, R restarts the match."
+  },
+  "match_rules": {
+    "mode": "Single 5v5 exhibition derby (1 goalkeeper + 4 outfield players per side).",
+    "duration_seconds": 120,
+    "clock_display": "02:00 counting down to 00:00 with kickoff, goal, and triple full-time referee whistles.",
+    "win_condition": "Highest score at 00:00 wins (SOLARIS WIN!, COBALT WIN, or FULL-TIME DRAW), with a Play Again button to start a fresh match."
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/1-kickoff.jpg",
+      "role": "Cover (Kickoff)",
+      "score": "SOL 0 - 0 COB",
+      "clock": "02:00",
+      "phase": "KICKOFF",
+      "shows": "Full golden-hour stadium at kickoff with mowed emerald pitch stripes, crisp marked areas (penalty boxes, 6-yard areas, center circle, corner arcs and flags), both 3D goals, both 5v5 teams in distinct crimson-gold and cobalt-white kits, the ball at center spot beside active striker #9 VERA, animated spectators in the stands, top broadcast scoreboard (SOLARIS 0 - 0 COBALT) and clock (KICKOFF 02:00), bottom stamina/controls strip, and an unobstructed upper-turf KICKOFF prompt."
+    },
+    {
+      "file": "screenshots/2-attack.jpg",
+      "role": "Mid-match (Rising Shot Attack)",
+      "score": "SOL 2 - 1 COB",
+      "clock": "00:54",
+      "phase": "LIVE",
+      "shows": "Live mid-match attacking sequence with Solaris ahead 2 - 1 and 00:54 remaining: striker #9 VERA strikes a rising shot with separated ground shadow and golden kinetic arc trail toward the upper-right Cobalt goal while Cobalt goalkeeper #1 NILS dives across the 6-yard box, Solaris teammates make forward runs, player stamina meters reflect active play, and the stadium crowd rises in anticipation."
+    },
+    {
+      "file": "screenshots/3-fulltime.jpg",
+      "role": "Full-time (Match Result & Play Again)",
+      "score": "SOL 3 - 1 COB",
+      "clock": "00:00",
+      "phase": "FT",
+      "shows": "Full-time finish at 00:00 with Solaris winning 3 - 1: compact centered result card (FULL TIME · SOLSTICE DERBY, SOLARIS WIN!, SOL 3 - 1 COB, Shots 11-6 · Passes 24-18 · Poss 57%-43%, PLAY AGAIN button) that leaves both goals, the top scoreboard and 00:00 clock, the soccer ball resting inside the rippled right net, all 10 players, and the confetti-celebrating stadium crowd completely visible."
+    }
+  ]
+}
